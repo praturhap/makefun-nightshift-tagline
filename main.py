@@ -1,0 +1,16 @@
+"""The Nightshift Tagline Contest entry: writes one tagline to entry.txt."""
+
+import os
+from pathlib import Path
+
+TAGLINE = "Nightshift counts real x402 agent payments on-chain, and publishes its own corrections."
+
+
+def main() -> None:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_bytes(TAGLINE.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()
