@@ -7,9 +7,18 @@ TAGLINE = "Nightshift counts real x402 agent payments on-chain, and publishes it
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_bytes(TAGLINE.encode("utf-8"))
+    data = TAGLINE.encode("utf-8")
+    default = Path("/output")
+    requested = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    candidates = [Path(requested), default] if requested else [default]
+    for i, out_dir in enumerate(candidates):
+        try:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "entry.txt").write_bytes(data)
+            return
+        except OSError:
+            if i == len(candidates) - 1:
+                raise
 
 
 if __name__ == "__main__":
